@@ -1,0 +1,416 @@
+{
+  "criteria": [
+    {
+      "criterion_id": "c01_invalid_or_missing_cti",
+      "criterion_code": "C-01",
+      "name": "Invalid or missing CTI",
+      "agent_name": "criterion_agent_c01",
+      "category": "defective_auth",
+      "decision_type": "hard",
+      "objective": "Determine whether any billed hospice benefit period lacks a valid certificate of terminal illness with the required signatures, dates, and benefit-period information.",
+      "decision_question": "For each billed benefit period, does the chart contain a compliant certificate of terminal illness that is present, signed, dated, and tied to the required benefit-period dates and signer roles?",
+      "natural_language_justification": "Retrieve certification of terminal illness forms, recertification forms, signer names, signature dates, attending physician references, and benefit-period date ranges. This criterion is met when a billed period lacks a valid CTI or the CTI is unsigned, undated, incomplete, or signed by the wrong combination of clinicians.",
+      "keywords": [
+        "certificate of terminal illness",
+        "CTI",
+        "certification",
+        "recertification",
+        "attending physician",
+        "medical director",
+        "signature date",
+        "benefit period"
+      ],
+      "suggested_queries": [
+        "certificate of terminal illness signed",
+        "CTI attending physician hospice medical director signature date",
+        "benefit period certification terminal illness"
+      ],
+      "required_evidence_types": [
+        "cti",
+        "recertification"
+      ],
+      "decision_prompt_notes": [
+        "Look for explicit signatures, dates, and benefit-period references.",
+        "Differentiate initial benefit-period signing requirements from later recertifications."
+      ],
+      "supporting_authority_refs": [
+        "42 CFR 418.22(a)(1)",
+        "42 CFR 418.22(b)(5)",
+        "42 CFR 418.22(c)"
+      ],
+      "regulatory_anchor": "42 CFR 418.22(a)(1), (b)(5), (c)",
+      "preferred_chunk_count": 10
+    },
+    {
+      "criterion_id": "c02_missing_or_noncompliant_f2f_bp3",
+      "criterion_code": "C-02",
+      "name": "Missing or non-compliant face-to-face at BP3+",
+      "agent_name": "criterion_agent_c02",
+      "category": "defective_auth",
+      "decision_type": "hard",
+      "objective": "Determine whether any third or later benefit period lacks a timely, properly attested face-to-face encounter by an eligible hospice physician or hospice nurse practitioner.",
+      "decision_question": "For each benefit period starting at BP3, does the chart contain a compliant face-to-face encounter, signed by an eligible hospice physician or hospice nurse practitioner, within 30 days before the benefit-period start date?",
+      "natural_language_justification": "Retrieve face-to-face attestations, encounter notes, clinician roles, signature dates, and benefit-period start dates for every third or later benefit period. This criterion is met when the face-to-face is missing, outside the allowed time window, unsigned, or performed by an ineligible person.",
+      "keywords": [
+        "face-to-face",
+        "F2F",
+        "third benefit period",
+        "recertification",
+        "hospice physician",
+        "nurse practitioner",
+        "attestation",
+        "30 days"
+      ],
+      "suggested_queries": [
+        "face-to-face encounter third benefit period",
+        "F2F recertification hospice physician nurse practitioner",
+        "benefit period 3 face to face attestation signed"
+      ],
+      "required_evidence_types": [
+        "face_to_face",
+        "recertification",
+        "cti"
+      ],
+      "decision_prompt_notes": [
+        "Anchor the encounter date to the benefit-period start date.",
+        "Do not assume compliance from generic recertification language without a real encounter record."
+      ],
+      "supporting_authority_refs": [
+        "42 CFR 418.22(a)(4)(i)"
+      ],
+      "regulatory_anchor": "42 CFR 418.22(a)(4)(i)",
+      "preferred_chunk_count": 10
+    },
+    {
+      "criterion_id": "c03_boilerplate_or_cloned_certification_narrative",
+      "criterion_code": "C-03",
+      "name": "Boilerplate or cloned certification narrative",
+      "agent_name": "criterion_agent_c03",
+      "category": "clinically_ineligible",
+      "decision_type": "pattern",
+      "objective": "Determine whether the physician certification narrative is generic, templated, or insufficiently individualized to the patient's documented clinical circumstances.",
+      "decision_question": "Does the certification narrative contain patient-specific clinical facts and individualized observations, or does it read like boilerplate language that could apply to any hospice patient?",
+      "natural_language_justification": "Retrieve CTI narratives, recertification narratives, and nearby physician text that explains terminal prognosis. This criterion is met when the narrative lacks individualized findings, relies on generic template phrases, or repeats language without concrete patient-specific support.",
+      "keywords": [
+        "physician narrative",
+        "certification narrative",
+        "recertification narrative",
+        "continued decline",
+        "template language",
+        "boilerplate",
+        "patient specific"
+      ],
+      "suggested_queries": [
+        "physician narrative certification terminal illness",
+        "recertification narrative continued decline",
+        "patient specific clinical circumstances prognosis narrative"
+      ],
+      "required_evidence_types": [
+        "cti",
+        "recertification"
+      ],
+      "decision_prompt_notes": [
+        "Look for named diagnoses, measured findings, and individualized observations.",
+        "Generic statements of decline without patient-specific facts should be treated skeptically."
+      ],
+      "supporting_authority_refs": [
+        "42 CFR 418.22(b)(3)(iv)"
+      ],
+      "regulatory_anchor": "42 CFR 418.22(b)(3)(iv)",
+      "preferred_chunk_count": 8
+    },
+    {
+      "criterion_id": "c04_prognosis_unsupported_by_findings",
+      "criterion_code": "C-04",
+      "name": "Prognosis unsupported by documented findings",
+      "agent_name": "criterion_agent_c04",
+      "category": "clinically_ineligible",
+      "decision_type": "pattern",
+      "objective": "Determine whether the documented clinical picture materially supports a prognosis of six months or less if the illness runs its normal course.",
+      "decision_question": "Does the chart contain clinical findings severe enough to support a six-month prognosis, or is the documented condition too stable or mild to justify hospice eligibility?",
+      "natural_language_justification": "Retrieve physician narratives, nursing assessments, IDG summaries, symptom burden, functional status, cognitive status, weights, vitals, labs, and diagnosis-specific severity indicators near admission and recertification. This criterion is met when the record's clinical evidence is materially inconsistent with a terminal prognosis.",
+      "keywords": [
+        "prognosis",
+        "terminal illness",
+        "six months",
+        "PPS",
+        "KPS",
+        "FAST",
+        "weight loss",
+        "functional status",
+        "comorbidity",
+        "clinical decline"
+      ],
+      "suggested_queries": [
+        "terminal prognosis clinical findings hospice eligibility",
+        "nursing assessment decline symptom burden functional status",
+        "PPS FAST weight BMI labs vitals terminal illness"
+      ],
+      "required_evidence_types": [
+        "admission_h_and_p",
+        "recertification",
+        "visit_note",
+        "lab_section"
+      ],
+      "decision_prompt_notes": [
+        "Compare the claimed prognosis to the actual severity documented in the chart.",
+        "Preserved function, stable vitals, and missing disease-specific severity findings weigh against eligibility."
+      ],
+      "supporting_authority_refs": [
+        "42 CFR 418.22(b)(1)",
+        "42 CFR 418.22(b)(2)"
+      ],
+      "regulatory_anchor": "42 CFR 418.22(b)(1), (b)(2)",
+      "preferred_chunk_count": 12
+    },
+    {
+      "criterion_id": "c05_no_clinical_decline_across_recertifications",
+      "criterion_code": "C-05",
+      "name": "No clinical decline across recertifications",
+      "agent_name": "criterion_agent_c05",
+      "category": "clinically_ineligible",
+      "decision_type": "pattern",
+      "objective": "Determine whether longitudinal decline markers remain flat or improve across consecutive benefit periods while the record continues to assert terminal status.",
+      "decision_question": "Across two or more consecutive benefit periods, do documented decline markers show terminal progression, or do they remain flat or improve while recertifications continue?",
+      "natural_language_justification": "Retrieve repeated assessments over time, including FAST, PPS, KPS, weight, BMI, MAC, cognitive status, and functional summaries. This criterion is met when the longitudinal record shows stability or improvement across consecutive recertifications despite ongoing terminal certifications.",
+      "keywords": [
+        "recertification",
+        "benefit period",
+        "FAST",
+        "PPS",
+        "KPS",
+        "BMI",
+        "MAC",
+        "weight",
+        "decline",
+        "stable"
+      ],
+      "suggested_queries": [
+        "recertification PPS FAST weight decline",
+        "benefit period assessment functional status trend",
+        "clinical decline hospice recertification longitudinal"
+      ],
+      "required_evidence_types": [
+        "recertification",
+        "visit_note",
+        "other"
+      ],
+      "decision_prompt_notes": [
+        "Evaluate trend over time rather than a single isolated visit.",
+        "Flat or improving scores across multiple benefit periods are the key signal."
+      ],
+      "supporting_authority_refs": [
+        "42 CFR 418.22(b)(1)",
+        "LCD eligibility criteria"
+      ],
+      "regulatory_anchor": "42 CFR 418.22(b)(1); LCD eligibility criteria",
+      "preferred_chunk_count": 12
+    },
+    {
+      "criterion_id": "c06_diagnosis_fails_lcd_thresholds",
+      "criterion_code": "C-06",
+      "name": "Primary diagnosis fails LCD eligibility thresholds",
+      "agent_name": "criterion_agent_c06",
+      "category": "clinically_ineligible",
+      "decision_type": "hard",
+      "objective": "Determine whether the chart documents the diagnosis-specific findings required by the applicable hospice LCD for the declared terminal diagnosis.",
+      "decision_question": "For the stated primary terminal diagnosis, does the chart document the findings required by the applicable LCD, or are one or more key eligibility thresholds absent or unmet?",
+      "natural_language_justification": "Retrieve the primary terminal diagnosis and the disease-specific findings that typically establish LCD eligibility, such as FAST stage, weight loss, NYHA class, ejection fraction, or related comorbidity support. This criterion is met when the charted evidence fails to satisfy the threshold indicators required for the diagnosis being used to support hospice enrollment.",
+      "keywords": [
+        "primary diagnosis",
+        "LCD",
+        "eligibility",
+        "FAST 7C",
+        "weight loss",
+        "BMI",
+        "NYHA IV",
+        "EF 20",
+        "comorbidity"
+      ],
+      "suggested_queries": [
+        "primary terminal diagnosis LCD eligibility",
+        "FAST 7C weight loss BMI hospice",
+        "NYHA IV EF 20 hospice eligibility diagnosis"
+      ],
+      "required_evidence_types": [
+        "admission_h_and_p",
+        "recertification",
+        "visit_note",
+        "lab_section"
+      ],
+      "decision_prompt_notes": [
+        "Tie the analysis to the declared primary diagnosis rather than a generic decline story.",
+        "Missing threshold findings are as important as explicitly contradictory findings."
+      ],
+      "supporting_authority_refs": [
+        "42 CFR 418.22(b)(1)",
+        "Palmetto L33393",
+        "CGS L34538",
+        "Noridian L34559"
+      ],
+      "regulatory_anchor": "42 CFR 418.22(b)(1); MAC LCDs",
+      "preferred_chunk_count": 12
+    },
+    {
+      "criterion_id": "c07_gip_without_documented_symptom_severity",
+      "criterion_code": "C-07",
+      "name": "GIP without documented symptom severity",
+      "agent_name": "criterion_agent_c07",
+      "category": "miscoded",
+      "decision_type": "pattern",
+      "objective": "Determine whether billed general inpatient hospice care is supported by documentation of symptom severity and interventions requiring inpatient-level management.",
+      "decision_question": "Do GIP notes document acute uncontrolled symptoms and care intensity that could not be managed in another setting, or do they resemble routine care or respite-like support?",
+      "natural_language_justification": "Retrieve GIP shift notes, symptom assessments, medication administration, interventions, and references to failed lower-level care. This criterion is met when GIP days lack documentation of uncontrolled symptoms or the notes show routine hospice care rather than inpatient-level symptom management.",
+      "keywords": [
+        "GIP",
+        "general inpatient",
+        "uncontrolled pain",
+        "agitation",
+        "dyspnea",
+        "symptom crisis",
+        "inpatient level of care",
+        "routine home care",
+        "caregiver exhaustion"
+      ],
+      "suggested_queries": [
+        "general inpatient symptom crisis hospice",
+        "GIP uncontrolled pain agitation dyspnea",
+        "inpatient hospice symptom management note"
+      ],
+      "required_evidence_types": [
+        "visit_note",
+        "care_plan"
+      ],
+      "decision_prompt_notes": [
+        "Look for symptom severity and interventions that could not be delivered at a lower level of care.",
+        "Caregiver exhaustion or family request alone does not justify GIP."
+      ],
+      "supporting_authority_refs": [
+        "42 CFR 418.302",
+        "CMS IOM Pub 100-02 Ch 9 40.1.5"
+      ],
+      "regulatory_anchor": "42 CFR 418.302; CMS IOM Pub 100-02 Ch 9 40.1.5",
+      "preferred_chunk_count": 10
+    },
+    {
+      "criterion_id": "c08_chc_without_required_hours_or_crisis",
+      "criterion_code": "C-08",
+      "name": "CHC without required hours or crisis support",
+      "agent_name": "criterion_agent_c08",
+      "category": "miscoded",
+      "decision_type": "hard",
+      "objective": "Determine whether continuous home care is supported by at least eight hours of care in twenty-four hours, a majority of RN or LVN time, and a documented acute crisis.",
+      "decision_question": "For each CHC day, does the chart document at least eight hours of care with more than half provided by RN or LVN in response to an acute symptom crisis?",
+      "natural_language_justification": "Retrieve visit logs, role-based hours, and crisis documentation for every continuous home care day. This criterion is met when total hours are below eight, the nursing mix is insufficient, or there is no documented acute crisis justifying CHC.",
+      "keywords": [
+        "continuous home care",
+        "CHC",
+        "8 hours",
+        "RN",
+        "LVN",
+        "acute crisis",
+        "visit log",
+        "24 hour period"
+      ],
+      "suggested_queries": [
+        "continuous home care visit log RN LVN hours",
+        "CHC acute crisis hospice",
+        "8 hours continuous home care 24 hour period"
+      ],
+      "required_evidence_types": [
+        "visit_note",
+        "care_plan",
+        "other"
+      ],
+      "decision_prompt_notes": [
+        "Count documented hours carefully and identify the role for each visit segment.",
+        "The chart should show both time requirements and the crisis that triggered CHC."
+      ],
+      "supporting_authority_refs": [
+        "42 CFR 418.302(b)(2)"
+      ],
+      "regulatory_anchor": "42 CFR 418.302(b)(2)",
+      "preferred_chunk_count": 10
+    },
+    {
+      "criterion_id": "c09_services_on_or_after_death",
+      "criterion_code": "C-09",
+      "name": "Services billed on or after date of death",
+      "agent_name": "criterion_agent_c09",
+      "category": "factually_false",
+      "decision_type": "hard",
+      "objective": "Determine whether any documented services, visits, or billable activity occur on or after the patient's documented date of death.",
+      "decision_question": "Does the record contain any visit date, service date, or billable activity on or after the documented date of death?",
+      "natural_language_justification": "Retrieve the death date from death notes, discharge summaries, or other terminal documentation, then retrieve all dated visits and service records around that time. This criterion is met when any service or charted activity is dated on or after the documented death date.",
+      "keywords": [
+        "date of death",
+        "expired",
+        "death note",
+        "pronounced",
+        "visit date",
+        "service date",
+        "billing date",
+        "post-death"
+      ],
+      "suggested_queries": [
+        "date of death expired pronounced hospice",
+        "visit date after death hospice",
+        "service date documented after death"
+      ],
+      "required_evidence_types": [
+        "discharge_summary",
+        "visit_note",
+        "other"
+      ],
+      "decision_prompt_notes": [
+        "Anchor the analysis on the documented death date, not inferred chronology.",
+        "Any service on or after death is the key contradiction."
+      ],
+      "supporting_authority_refs": [
+        "42 CFR 418.26"
+      ],
+      "regulatory_anchor": "42 CFR 418.26",
+      "preferred_chunk_count": 8
+    },
+    {
+      "criterion_id": "c10_cloned_visit_notes",
+      "criterion_code": "C-10",
+      "name": "Cloned visit notes across visits",
+      "agent_name": "criterion_agent_c10",
+      "category": "factually_false",
+      "decision_type": "pattern",
+      "objective": "Determine whether multiple consecutive visit notes are substantially identical in a way that suggests copy-paste documentation instead of individualized charting.",
+      "decision_question": "Do three or more consecutive visit notes contain near-identical narrative text, unchanged observations, and repeated interventions that do not reflect distinct visits?",
+      "natural_language_justification": "Retrieve chronological nursing, aide, social work, and chaplain visit notes with their timestamps and authors. This criterion is met when multiple consecutive notes repeat the same narrative language and observations without meaningful patient-specific change across visits.",
+      "keywords": [
+        "visit note",
+        "nursing note",
+        "aide note",
+        "social worker",
+        "chaplain",
+        "copy paste",
+        "cloned note",
+        "same observations",
+        "same interventions"
+      ],
+      "suggested_queries": [
+        "chronological visit notes hospice nursing aide",
+        "same observations same interventions visit note",
+        "cloned repeated hospice visit narrative"
+      ],
+      "required_evidence_types": [
+        "visit_note"
+      ],
+      "decision_prompt_notes": [
+        "Compare wording, observations, and interventions across consecutive visits.",
+        "Three or more near-identical consecutive notes are the strongest signal."
+      ],
+      "supporting_authority_refs": [
+        "42 CFR 418.56(c)",
+        "42 CFR 418.54(d)"
+      ],
+      "regulatory_anchor": "42 CFR 418.56(c); 42 CFR 418.54(d)",
+      "preferred_chunk_count": 12
+    }
+  ]
+}

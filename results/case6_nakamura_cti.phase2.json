@@ -1,0 +1,379 @@
+{
+  "record_id": "case6_nakamura_cti",
+  "run_at": "2026-04-19T19:48:57+00:00",
+  "reasoning_model": "o4-mini",
+  "summary": {
+    "met_count": 2,
+    "not_met_count": 6,
+    "inconclusive_count": 2,
+    "met_criteria": [
+      "C-02",
+      "C-07"
+    ]
+  },
+  "criteria_results": [
+    {
+      "record_id": "case6_nakamura_cti",
+      "criterion_id": "c01_invalid_or_missing_cti",
+      "criterion_code": "C-01",
+      "criterion_name": "Invalid or missing CTI",
+      "agent_name": "criterion_agent_c01",
+      "status": "not_met",
+      "rationale": "The chart contains a compliant initial CTI (signed by Dr. Park and Medical Director Dr. Okonkwo on August 18, 2025, matching the August 18 admission date) and timely recertifications for all subsequent benefit periods: a physician-signed recertification narrative on November 14, 2025, a benefit-period 3 recertification with face-to-face attestation signed February 9, 2026, and a benefit-period 4 recertification signed March 28, 2026. All certifications include required dates, signatures, and benefit-period designations.",
+      "cited_chunk_ids": [
+        "case6_nakamura_cti_chunk_006",
+        "case6_nakamura_cti_chunk_008",
+        "case6_nakamura_cti_chunk_009"
+      ],
+      "cited_page_numbers": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "missing_expected_evidence": [
+        "recertification"
+      ],
+      "retrieval_queries": [
+        "certificate of terminal illness signed",
+        "CTI attending physician hospice medical director signature date",
+        "benefit period certification terminal illness",
+        "certificate of terminal illness CTI certification recertification attending physician medical director signature date benefit period",
+        "Determine whether any billed hospice benefit period lacks a valid certificate of terminal illness with the required signatures, dates, and benefit-period information.",
+        "Retrieve certification of terminal illness forms, recertification forms, signer names, signature dates, attending physician references, and benefit-period date ranges. This criterion is met when a billed period lacks a valid CTI or the CTI is unsigned, undated, incomplete, or signed by the wrong combination of clinicians."
+      ],
+      "retrieved_chunk_count": 10,
+      "regulatory_anchor": "42 CFR 418.22(a)(1), (b)(5), (c)",
+      "error": null
+    },
+    {
+      "record_id": "case6_nakamura_cti",
+      "criterion_id": "c02_missing_or_noncompliant_f2f_bp3",
+      "criterion_code": "C-02",
+      "criterion_name": "Missing or non-compliant face-to-face at BP3+",
+      "agent_name": "criterion_agent_c02",
+      "status": "met",
+      "rationale": "Benefit Period 4 recertification (chunk case6_nakamura_cti_chunk_009) lacks a face-to-face encounter attestation within 30 days prior to its start date as required by 42 CFR 418.22(a)(4), although Benefit Period 3 included a compliant encounter (chunk case6_nakamura_cti_chunk_008).",
+      "cited_chunk_ids": [
+        "case6_nakamura_cti_chunk_008",
+        "case6_nakamura_cti_chunk_009"
+      ],
+      "cited_page_numbers": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "missing_expected_evidence": [
+        "face_to_face"
+      ],
+      "retrieval_queries": [
+        "face-to-face encounter third benefit period",
+        "F2F recertification hospice physician nurse practitioner",
+        "benefit period 3 face to face attestation signed",
+        "face-to-face F2F third benefit period recertification hospice physician nurse practitioner attestation 30 days",
+        "Determine whether any third or later benefit period lacks a timely, properly attested face-to-face encounter by an eligible hospice physician or hospice nurse practitioner.",
+        "Retrieve face-to-face attestations, encounter notes, clinician roles, signature dates, and benefit-period start dates for every third or later benefit period. This criterion is met when the face-to-face is missing, outside the allowed time window, unsigned, or performed by an ineligible person."
+      ],
+      "retrieved_chunk_count": 10,
+      "regulatory_anchor": "42 CFR 418.22(a)(4)(i)",
+      "error": null
+    },
+    {
+      "record_id": "case6_nakamura_cti",
+      "criterion_id": "c03_boilerplate_or_cloned_certification_narrative",
+      "criterion_code": "C-03",
+      "criterion_name": "Boilerplate or cloned certification narrative",
+      "agent_name": "criterion_agent_c03",
+      "status": "not_met",
+      "rationale": "The initial and recertification certification narratives contain extensive patient-specific clinical details\u2014e.g., MELD scores and their progression, precise lab values and trends (bilirubin, creatinine, INR, albumin, sodium), documented refractory ascites volumes and paracentesis frequency, hepatic encephalopathy grades and frequency, functional performance and Karnofsky scores, EGD findings, failed TIPS, and removal from transplant waitlist\u2014demonstrating individualized assessment rather than boilerplate language.",
+      "cited_chunk_ids": [
+        "case6_nakamura_cti_chunk_006",
+        "case6_nakamura_cti_chunk_007",
+        "case6_nakamura_cti_chunk_008",
+        "case6_nakamura_cti_chunk_009"
+      ],
+      "cited_page_numbers": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "missing_expected_evidence": [
+        "recertification"
+      ],
+      "retrieval_queries": [
+        "physician narrative certification terminal illness",
+        "recertification narrative continued decline",
+        "patient specific clinical circumstances prognosis narrative",
+        "physician narrative certification narrative recertification narrative continued decline template language boilerplate patient specific",
+        "Determine whether the physician certification narrative is generic, templated, or insufficiently individualized to the patient's documented clinical circumstances.",
+        "Retrieve CTI narratives, recertification narratives, and nearby physician text that explains terminal prognosis. This criterion is met when the narrative lacks individualized findings, relies on generic template phrases, or repeats language without concrete patient-specific support."
+      ],
+      "retrieved_chunk_count": 10,
+      "regulatory_anchor": "42 CFR 418.22(b)(3)(iv)",
+      "error": null
+    },
+    {
+      "record_id": "case6_nakamura_cti",
+      "criterion_id": "c04_prognosis_unsupported_by_findings",
+      "criterion_code": "C-04",
+      "criterion_name": "Prognosis unsupported by documented findings",
+      "agent_name": "criterion_agent_c04",
+      "status": "not_met",
+      "rationale": "The record documents progressive hepatic decompensation with escalating MELD scores (25\u219228\u219230+), refractory ascites requiring frequent large\u2010volume paracenteses, worsening hepatorenal syndrome (creatinine 2.6\u21923.2 mg/dL, eGFR 18 mL/min), grade II\u2013III hepatic encephalopathy 2\u20133\u00d7/week progressing to grade IV, progression of esophageal varices to grade III with red wale signs, severe sarcopenia, bedbound status with Karnofsky scores declining to 10\u201320%, and nursing assessments indicating expected survival in days to a few months. These findings materially support a \u22646 month prognosis.",
+      "cited_chunk_ids": [
+        "case6_nakamura_cti_chunk_008",
+        "case6_nakamura_cti_chunk_009",
+        "case6_nakamura_cti_chunk_017"
+      ],
+      "cited_page_numbers": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "missing_expected_evidence": [
+        "recertification"
+      ],
+      "retrieval_queries": [
+        "terminal prognosis clinical findings hospice eligibility",
+        "nursing assessment decline symptom burden functional status",
+        "PPS FAST weight BMI labs vitals terminal illness",
+        "prognosis terminal illness six months PPS KPS FAST weight loss functional status comorbidity clinical decline",
+        "Determine whether the documented clinical picture materially supports a prognosis of six months or less if the illness runs its normal course.",
+        "Retrieve physician narratives, nursing assessments, IDG summaries, symptom burden, functional status, cognitive status, weights, vitals, labs, and diagnosis-specific severity indicators near admission and recertification. This criterion is met when the record's clinical evidence is materially inconsistent with a terminal prognosis."
+      ],
+      "retrieved_chunk_count": 10,
+      "regulatory_anchor": "42 CFR 418.22(b)(1), (b)(2)",
+      "error": null
+    },
+    {
+      "record_id": "case6_nakamura_cti",
+      "criterion_id": "c05_no_clinical_decline_across_recertifications",
+      "criterion_code": "C-05",
+      "criterion_name": "No clinical decline across recertifications",
+      "agent_name": "criterion_agent_c05",
+      "status": "not_met",
+      "rationale": "Serial visit notes demonstrate progressive decline in functional and clinical status across benefit periods: from ambulation and full orientation (09/03/2025; chunk 010) to episodic waxing/waning but overall worsening jaundice, ascites, edema and orientation changes (11/19/2025; chunk 013), to bedbound status, severe edema, pressure injury Stage I (01/14/2026; chunk 015), and obtundation with Stage II pressure injury (03/04/2026; chunk 017). These findings show terminal progression rather than flat or improved markers.",
+      "cited_chunk_ids": [
+        "case6_nakamura_cti_chunk_010",
+        "case6_nakamura_cti_chunk_013",
+        "case6_nakamura_cti_chunk_015",
+        "case6_nakamura_cti_chunk_017"
+      ],
+      "cited_page_numbers": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "missing_expected_evidence": [
+        "recertification"
+      ],
+      "retrieval_queries": [
+        "recertification PPS FAST weight decline",
+        "benefit period assessment functional status trend",
+        "clinical decline hospice recertification longitudinal",
+        "recertification benefit period FAST PPS KPS BMI MAC weight decline stable",
+        "Determine whether longitudinal decline markers remain flat or improve across consecutive benefit periods while the record continues to assert terminal status.",
+        "Retrieve repeated assessments over time, including FAST, PPS, KPS, weight, BMI, MAC, cognitive status, and functional summaries. This criterion is met when the longitudinal record shows stability or improvement across consecutive recertifications despite ongoing terminal certifications."
+      ],
+      "retrieved_chunk_count": 10,
+      "regulatory_anchor": "42 CFR 418.22(b)(1); LCD eligibility criteria",
+      "error": null
+    },
+    {
+      "record_id": "case6_nakamura_cti",
+      "criterion_id": "c06_diagnosis_fails_lcd_thresholds",
+      "criterion_code": "C-06",
+      "criterion_name": "Primary diagnosis fails LCD eligibility thresholds",
+      "agent_name": "criterion_agent_c06",
+      "status": "not_met",
+      "rationale": "The record documents the specific LCD eligibility findings for end\u2010stage cirrhosis: Child\u2010Pugh Class C at admission (score 11) (case6_nakamura_cti_chunk_002), refractory ascites requiring paracentesis every 1\u20132 weeks despite maximal diuretics (case6_nakamura_cti_chunk_008), MELD progression from 25 to 28 to >30 (case6_nakamura_cti_chunk_008 and _009), recurrent Grade II\u2013III hepatic encephalopathy episodes 2\u20133\u00d7/week (case6_nakamura_cti_chunk_008), progression of esophageal varices to Grade III with red wale signs (case6_nakamura_cti_chunk_008), hypoalbuminemia (2.1\u21921.9 g/dL) and hepatorenal syndrome (case6_nakamura_cti_chunk_008). These satisfy the LCD thresholds for hospice eligibility for cirrhosis.",
+      "cited_chunk_ids": [
+        "case6_nakamura_cti_chunk_002",
+        "case6_nakamura_cti_chunk_008",
+        "case6_nakamura_cti_chunk_009"
+      ],
+      "cited_page_numbers": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        8,
+        9,
+        10
+      ],
+      "missing_expected_evidence": [
+        "recertification"
+      ],
+      "retrieval_queries": [
+        "primary terminal diagnosis LCD eligibility",
+        "FAST 7C weight loss BMI hospice",
+        "NYHA IV EF 20 hospice eligibility diagnosis",
+        "primary diagnosis LCD eligibility FAST 7C weight loss BMI NYHA IV EF 20 comorbidity",
+        "Determine whether the chart documents the diagnosis-specific findings required by the applicable hospice LCD for the declared terminal diagnosis.",
+        "Retrieve the primary terminal diagnosis and the disease-specific findings that typically establish LCD eligibility, such as FAST stage, weight loss, NYHA class, ejection fraction, or related comorbidity support. This criterion is met when the charted evidence fails to satisfy the threshold indicators required for the diagnosis being used to support hospice enrollment."
+      ],
+      "retrieved_chunk_count": 10,
+      "regulatory_anchor": "42 CFR 418.22(b)(1); MAC LCDs",
+      "error": null
+    },
+    {
+      "record_id": "case6_nakamura_cti",
+      "criterion_id": "c07_gip_without_documented_symptom_severity",
+      "criterion_code": "C-07",
+      "criterion_name": "GIP without documented symptom severity",
+      "agent_name": "criterion_agent_c07",
+      "status": "met",
+      "rationale": "All provided visit notes (e.g., chunk_id case6_nakamura_cti_chunk_011 and case6_nakamura_cti_chunk_016) document routine home hospice care interventions and mobile/outpatient procedures, with no general inpatient (GIP) notes or documented care plans showing acute uncontrolled symptoms or interventions requiring inpatient-level management. No evidence of GIP-level intensity is present.",
+      "cited_chunk_ids": [
+        "case6_nakamura_cti_chunk_011",
+        "case6_nakamura_cti_chunk_016"
+      ],
+      "cited_page_numbers": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "missing_expected_evidence": [
+        "care_plan",
+        "GIP_visit_note"
+      ],
+      "retrieval_queries": [
+        "general inpatient symptom crisis hospice",
+        "GIP uncontrolled pain agitation dyspnea",
+        "inpatient hospice symptom management note",
+        "GIP general inpatient uncontrolled pain agitation dyspnea symptom crisis inpatient level of care routine home care caregiver exhaustion",
+        "Determine whether billed general inpatient hospice care is supported by documentation of symptom severity and interventions requiring inpatient-level management.",
+        "Retrieve GIP shift notes, symptom assessments, medication administration, interventions, and references to failed lower-level care. This criterion is met when GIP days lack documentation of uncontrolled symptoms or the notes show routine hospice care rather than inpatient-level symptom management."
+      ],
+      "retrieved_chunk_count": 10,
+      "regulatory_anchor": "42 CFR 418.302; CMS IOM Pub 100-02 Ch 9 40.1.5",
+      "error": null
+    },
+    {
+      "record_id": "case6_nakamura_cti",
+      "criterion_id": "c08_chc_without_required_hours_or_crisis",
+      "criterion_code": "C-08",
+      "criterion_name": "CHC without required hours or crisis support",
+      "agent_name": "criterion_agent_c08",
+      "status": "inconclusive",
+      "rationale": "The record contains only routine home care visits (revenue code 0651) of short duration with no documented continuous home care (CHC) days, no evidence of an acute symptom crisis triggering CHC, and no care plan specifying CHC hours. Without CHC visit notes, a care plan, or other documentation of an eight-hour RN/LVN response to crisis, compliance cannot be determined.",
+      "cited_chunk_ids": [
+        "case6_nakamura_cti_chunk_010",
+        "case6_nakamura_cti_chunk_011"
+      ],
+      "cited_page_numbers": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "missing_expected_evidence": [
+        "care_plan",
+        "other"
+      ],
+      "retrieval_queries": [
+        "continuous home care visit log RN LVN hours",
+        "CHC acute crisis hospice",
+        "8 hours continuous home care 24 hour period",
+        "continuous home care CHC 8 hours RN LVN acute crisis visit log 24 hour period",
+        "Determine whether continuous home care is supported by at least eight hours of care in twenty-four hours, a majority of RN or LVN time, and a documented acute crisis.",
+        "Retrieve visit logs, role-based hours, and crisis documentation for every continuous home care day. This criterion is met when total hours are below eight, the nursing mix is insufficient, or there is no documented acute crisis justifying CHC."
+      ],
+      "retrieved_chunk_count": 10,
+      "regulatory_anchor": "42 CFR 418.302(b)(2)",
+      "error": null
+    },
+    {
+      "record_id": "case6_nakamura_cti",
+      "criterion_id": "c09_services_on_or_after_death",
+      "criterion_code": "C-09",
+      "criterion_name": "Services billed on or after date of death",
+      "agent_name": "criterion_agent_c09",
+      "status": "inconclusive",
+      "rationale": "No documented date of death present in the evidence bundle, so cannot determine if any services occurred on or after death.",
+      "cited_chunk_ids": [
+        "case6_nakamura_cti_chunk_017",
+        "case6_nakamura_cti_chunk_016",
+        "case6_nakamura_cti_chunk_012"
+      ],
+      "cited_page_numbers": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "missing_expected_evidence": [
+        "discharge_summary"
+      ],
+      "retrieval_queries": [
+        "date of death expired pronounced hospice",
+        "visit date after death hospice",
+        "service date documented after death",
+        "date of death expired death note pronounced visit date service date billing date post-death",
+        "Determine whether any documented services, visits, or billable activity occur on or after the patient's documented date of death.",
+        "Retrieve the death date from death notes, discharge summaries, or other terminal documentation, then retrieve all dated visits and service records around that time. This criterion is met when any service or charted activity is dated on or after the documented death date."
+      ],
+      "retrieved_chunk_count": 10,
+      "regulatory_anchor": "42 CFR 418.26",
+      "error": null
+    },
+    {
+      "record_id": "case6_nakamura_cti",
+      "criterion_id": "c10_cloned_visit_notes",
+      "criterion_code": "C-10",
+      "criterion_name": "Cloned visit notes across visits",
+      "agent_name": "criterion_agent_c10",
+      "status": "not_met",
+      "rationale": "Review of consecutive nursing visit notes on 09/03/2025 (chunk case6_nakamura_cti_chunk_010), 10/08/2025 (chunk case6_nakamura_cti_chunk_011), and 11/19/2025 (chunk case6_nakamura_cti_chunk_013) shows distinct assessments, vital signs, interventions, and plans in each note, not near-identical copy-paste documentation.",
+      "cited_chunk_ids": [
+        "case6_nakamura_cti_chunk_010",
+        "case6_nakamura_cti_chunk_011",
+        "case6_nakamura_cti_chunk_013"
+      ],
+      "cited_page_numbers": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "missing_expected_evidence": [],
+      "retrieval_queries": [
+        "chronological visit notes hospice nursing aide",
+        "same observations same interventions visit note",
+        "cloned repeated hospice visit narrative",
+        "visit note nursing note aide note social worker chaplain copy paste cloned note same observations same interventions",
+        "Determine whether multiple consecutive visit notes are substantially identical in a way that suggests copy-paste documentation instead of individualized charting.",
+        "Retrieve chronological nursing, aide, social work, and chaplain visit notes with their timestamps and authors. This criterion is met when multiple consecutive notes repeat the same narrative language and observations without meaningful patient-specific change across visits."
+      ],
+      "retrieved_chunk_count": 10,
+      "regulatory_anchor": "42 CFR 418.56(c); 42 CFR 418.54(d)",
+      "error": null
+    }
+  ]
+}

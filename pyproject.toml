@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hospice-fraud-pipeline"
+version = "0.1.0"
+description = "OCR-to-retrieval pipeline for hospice fraud review."
+requires-python = ">=3.10"
+dependencies = [
+  "openai",
+  "PyMuPDF",
+]
+
+[tool.setuptools]
+packages = ["pipeline"]

@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.egg-info/
+
+artifacts/records/*.json
+artifacts/chunks/*.json
+artifacts/indexes/*.json
